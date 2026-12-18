@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "site"
 SITE_URL = "https://gastronomyagency.se"   # byt när domänen är klar
 INDEXERA = False                            # True när riktiga texter och bilder finns
-V = "26-12-18"                              # bumpa när css eller js ändras
+V = "26-12-18b"                              # bumpa när css eller js ändras
 
 PATHS = {
     "home": {"sv": "", "en": "en/"},
@@ -45,8 +45,11 @@ def _chefs():
             "slug": f"name-surname-{nr}", "nr": nr, "name": "Name Surname", "cat": cat, "speckey": spec,
             "spec": SPECS[spec], "city": "[Ort]",
             "img": f"assets/images/{img}" if img else None,
-            "url": {"sv": f"kockar/name-surname-{nr}/", "en": f"en/chefs/name-surname-{nr}/"},
+            "page": {"sv": f"kockar/name-surname-{nr}/", "en": f"en/chefs/name-surname-{nr}/"},
         })
+    # Tills riktiga kockar finns länkar alla kort till skissens kock (02), som har alla bilder.
+    for c in out:
+        c["url"] = out[1]["page"]
     return out
 
 CHEFS = _chefs()
@@ -405,7 +408,7 @@ def build():
 
         # Kockens sida
         for c in CHEFS:
-            path = c["url"][lang]; root = depth_root(path)
+            path = c["page"][lang]; root = depth_root(path)
             spec = c["spec"][lang]
             main = (f'<img src="{root}{c["img"]}" alt="{t["portrait"]} {e(c["name"])}" width="1400" height="1771" style="width:100%;height:auto">' if c["img"] else f'<div class="slot label">{t["image"]}</div>')
             if c["nr"] == "02":
@@ -429,8 +432,8 @@ def build():
             if c["img"]:
                 person["image"] = f'{SITE_URL}/{c["img"]}'
             ld = [person, ORG, crumbs([("Gastronomy Agency", P["home"]), (t["chefs_title"], P["chefs"]), (c["name"], path)])]
-            write(path, layout(lang, path, f'{c["name"]}, {spec}', t["chef_desc"].format(name=c["name"], spec=spec.lower()), body, c["url"][o], ld))
-            urls.append((path, c["url"][o]))
+            write(path, layout(lang, path, f'{c["name"]}, {spec}', t["chef_desc"].format(name=c["name"], spec=spec.lower()), body, c["page"][o], ld))
+            urls.append((path, c["page"][o]))
 
         # Om oss
         path = P["about"]; root = depth_root(path)
