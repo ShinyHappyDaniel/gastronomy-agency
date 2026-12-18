@@ -17,7 +17,8 @@ Sajten för Gastronomy Agency, byggd efter Daniels designsystem och mockup. Stat
 - Inget än.
 
 ## Läge
-- Inte pushat till GitHub än. Väntar på besked om skissbilderna.
+- Pushat 26-12-18 med skissbilder (Daniels beslut). Repo ShinyHappyDaniel/gastronomy-agency: källan på `main`, byggd sajt på `gh-pages`. Live: https://shinyhappydaniel.github.io/gastronomy-agency/
+- Ny push: bygg, kopiera `site/` till en klon av `gh-pages` i scratchpad, pusha.
 - `INDEXERA = False` i bygg.py ger noindex på alla sidor. Sätt True när riktiga texter och bilder finns.
 - `SITE_URL` i bygg.py är gastronomyagency.se. Domänen är inte kontrollerad.
 - Inloggning är demoläge utan lösenord. Data sparas i localStorage, inte i en databas.
