@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /min-zon/
+Disallow: /logga-in/
+
+# Sajten är under uppbyggnad. Alla sidor har noindex tills INDEXERA sätts till True i bygg.py.
