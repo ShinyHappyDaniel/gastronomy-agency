@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "site"
 SITE_URL = "https://gastronomyagency.se"   # byt när domänen är klar
 INDEXERA = False                            # True när riktiga texter och bilder finns
-V = "26-12-18b"                              # bumpa när css eller js ändras
+V = "26-12-18c"                              # bumpa när css eller js ändras
 
 PATHS = {
     "home": {"sv": "", "en": "en/"},
@@ -183,40 +183,14 @@ T = {
 JS_T = {
     "sv": {"add": T["sv"]["add"], "remove": T["sv"]["remove"], "image": "Bild", "portrait": "Porträtt av",
            "subscribed": "Tack. Du får nästa nyhetsbrev.", "sent": "Tack. Vi har fått din förfrågan och återkommer inom kort.",
-           "attached": "Förfrågan gäller:", "noAttached": "Ingen kock är vald. Du kan skicka en allmän förfrågan.", "noNews": "Inga nyheter än."},
+           "attached": "Förfrågan gäller:", "noAttached": "Ingen kock är vald. Du kan skicka en allmän förfrågan.", "noNews": "Inga nyheter än.", "error": "Något gick fel. Försök igen om en stund."},
     "en": {"add": T["en"]["add"], "remove": T["en"]["remove"], "image": "Image", "portrait": "Portrait of",
            "subscribed": "Thank you. You will get the next newsletter.", "sent": "Thank you. We have received your request and will be in touch shortly.",
-           "attached": "The request concerns:", "noAttached": "No chef is selected. You can send a general request.", "noNews": "No news yet."},
+           "attached": "The request concerns:", "noAttached": "No chef is selected. You can send a general request.", "noNews": "No news yet.", "error": "Something went wrong. Please try again in a moment."},
 }
 
-# Låtsasdata. Byts mot databasen. Bumpa v för att nollställa webbläsarens kopia.
-SEED = {
-    "v": 3,
-    "requests": [
-        {"id": "r1", "date": "2026-12-17", "name": "[Namn]", "company": "[Företag]", "email": "[E-post]", "phone": "", "when": "Mars 2027", "city": "Stockholm",
-         "msg": "[Exempel på förfrågan från sajten]", "type": "Event eller middag", "chefs": ["name-surname-01", "name-surname-07"], "status": "ny"},
-    ],
-    "jobs": [
-        {"id": "j1", "title": "Kundmiddag för [Kund]", "type": "Event", "chef": "name-surname-01", "date": "2027-02-11", "city": "Stockholm", "guests": "40", "brief": "", "status": "forfragan", "shop": "", "gear": "", "notes": ""},
-        {"id": "j2", "title": "Lansering för [Kund]", "type": "Event", "chef": "name-surname-01", "date": "2027-03-18", "city": "Stockholm", "guests": "60", "brief": "", "status": "bokat", "shop": "", "gear": "", "notes": ""},
-        {"id": "j3", "title": "Ambassadör för [Varumärke], start", "type": "Samarbete", "chef": "name-surname-02", "date": "2027-01-15", "city": "Sverige", "guests": "", "brief": "", "status": "bokat", "shop": "", "gear": "", "notes": ""},
-        {"id": "j4", "title": "Kampanjfilm för [Varumärke]", "type": "Innehåll", "chef": "name-surname-02", "date": "2027-04-08", "city": "Stockholm", "guests": "", "brief": "", "status": "bokat", "shop": "", "gear": "", "notes": ""},
-        {"id": "j5", "title": "Privat middag", "type": "Privat middag", "chef": "name-surname-03", "date": "2027-07-03", "city": "Båstad", "guests": "8", "brief": "", "status": "forfragan", "shop": "", "gear": "", "notes": ""},
-        {"id": "j6", "title": "Mässa, gästspel för [Kund]", "type": "Event", "chef": "name-surname-07", "date": "2027-09-22", "city": "Göteborg", "guests": "", "brief": "", "status": "bokat", "shop": "", "gear": "", "notes": ""},
-        {"id": "j7", "title": "Produktutveckling för [Varumärke]", "type": "Produkt", "chef": "name-surname-08", "date": "2027-05-12", "city": "Malmö", "guests": "", "brief": "", "status": "forfragan", "shop": "", "gear": "", "notes": ""},
-    ],
-    "contracts": [
-        {"id": "c1", "chef": "name-surname-01", "title": "Agenturavtal", "date": "2026-12-01", "status": "Signerat", "url": ""},
-        {"id": "c2", "chef": "name-surname-01", "title": "Uppdragsavtal, lansering för [Kund]", "date": "2026-12-15", "status": "Skickat för signering", "url": ""},
-        {"id": "c3", "chef": "name-surname-02", "title": "Agenturavtal", "date": "2026-12-01", "status": "Utkast", "url": ""},
-    ],
-    "news": [
-        {"id": "n1", "title": "[Rubrik på nyhet från branschen]", "body": "[Text. Skrivs i admin av en av tre redaktörer.]", "author": "Redaktör 1", "date": "2026-12-18", "status": "publicerad"},
-        {"id": "n2", "title": "[Rubrik på nyhet från agenturen]", "body": "[Text. Skrivs i admin av en av tre redaktörer.]", "author": "Redaktör 2", "date": "2026-12-10", "status": "publicerad"},
-    ],
-    "subscribers": [],
-}
-EDITORS = ["Redaktör 1", "Redaktör 2", "Redaktör 3"]
+# Supabase-projektet atg-v75. Nyckeln är den publika, reglerna i databasen styr åtkomsten.
+SUPABASE = {"url": "https://nkfxqteujqatmzwbnxrn.supabase.co", "key": "sb_publishable_BWeioTLKbRV83mLM8oy9-w_uUhJr5zX"}
 
 ORG = {"@type": "Organization", "@id": SITE_URL + "/#org", "name": "Gastronomy Agency", "url": SITE_URL + "/",
        "logo": SITE_URL + "/assets/logos/ga-logo-black.svg", "areaServed": "SE",
@@ -351,6 +325,7 @@ def layout(lang, path, title, desc, body, alt=None, ld=None, main_class="", app=
 <div class="g4 label"><div>[Email]</div><div>[Phone]</div><div>[Address]</div><div>© 2026 Gastronomy Agency</div></div>
 {foot_links}
 </div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="{root}data.js?v={V}"></script>
 <script src="{root}site.js?v={V}"></script>
 </body>
@@ -375,7 +350,7 @@ def build():
     shutil.copytree(HERE / "src" / "assets", OUT / "assets")
     for f in ("site.css", "site.js"):
         shutil.copy(HERE / "src" / f, OUT / f)
-    (OUT / "data.js").write_text("window.GA=" + json.dumps({"chefs": CHEFS, "t": JS_T, "seed": SEED}, ensure_ascii=False) + ";", encoding="utf-8")
+    (OUT / "data.js").write_text("window.GA=" + json.dumps({"chefs": CHEFS, "t": JS_T, "sb": SUPABASE}, ensure_ascii=False) + ";", encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     urls = []
 
@@ -472,14 +447,13 @@ def build():
         urls.append((path, A["news"]))
 
     # Inloggade sidor, bara svenska
-    chef_btns = "".join(f'<button class="chip label" data-as="chef" data-id="{c["slug"]}">{c["name"]} ({c["nr"]})</button>' for c in CHEFS)
-    ed_btns = "".join(f'<button class="chip label" data-as="admin" data-id="{x}">{x}</button>' for x in EDITORS)
-    body = ('<div class="top"><p class="label stone">Logga in</p><h1 class="display-cta">Logga in</h1><p class="ingress">Demoläge. Välj vem du vill vara. Riktig inloggning med lösenord kopplas på när databasen finns.</p></div>'
-            f'<div id="login"><section class="sec"><h2 class="headline">Kock</h2><div class="chips sec-in">{chef_btns}</div></section>'
-            f'<section class="sec"><h2 class="headline">Admin</h2><div class="chips sec-in">{ed_btns}</div></section></div>')
+    body = ('<div class="top"><p class="label stone">Logga in</p><h1 class="display-cta">Logga in</h1><p class="ingress">För kockar och agenturen. Skriv din mejladress, så skickar vi en länk som loggar in\u00a0dig.</p></div>'
+            '<section class="sec block"><div class="g2"><div class="text"><h2 class="headline-sm">Länk via mejl</h2><p class="lead">Inget lösenord behövs. Länken gäller en gång och bara en kort stund.</p></div>'
+            '<div id="login"><form class="form" hidden><label class="field label">E-post<input type="email" name="email" autocomplete="email" required></label>'
+            '<div class="form-end"><p class="caption" data-msg>Bara adresser som agenturen har lagt upp får åtkomst.</p><button class="btn">Skicka länk</button></div></form></div></div></section>')
     write("logga-in/", layout("sv", "logga-in/", "Logga in", "Inloggning för kockar och agenturen.", body, app="login"))
     write("min-zon/", layout("sv", "min-zon/", "Min zon", "Kockens zon.", '<div id="zone"></div>', app=True))
-    write("admin/", layout("sv", "admin/", "Admin", "Agenturens admin.", '<div id="admin"></div>', app=True).replace('<a class="nav-d" href="#forfragningar">Förfrågningar</a>', '<a class="nav-d" href="#arshjul">Årshjul</a>').replace('href="#avtal">Avtal</a>', 'href="#avtal">Avtal</a><a class="nav-d" href="#nyheter">Nyheter</a>'))
+    write("admin/", layout("sv", "admin/", "Admin", "Agenturens admin.", '<div id="admin"></div>', app=True).replace('<a class="nav-d" href="#forfragningar">Förfrågningar</a>', '<a class="nav-d" href="#arshjul">Årshjul</a>').replace('href="#avtal">Avtal</a>', 'href="#avtal">Avtal</a><a class="nav-d" href="#nyheter">Nyheter</a><a class="nav-d" href="#anvandare">Användare</a>'))
 
     # SEO och GEO
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

@@ -4,12 +4,13 @@
 **Uppdaterad:** 26-12-18
 
 ## Vad projektet är
-Sajten för Gastronomy Agency, byggd efter Daniels designsystem och mockup. Statisk sajt på svenska och engelska med låtsasdata i webbläsaren tills databasen finns.
+Sajten för Gastronomy Agency, byggd efter Daniels designsystem och mockup. Statisk sajt på svenska och engelska. Data och inloggning i Supabase.
 
 ## Leverabler
 - `bygg.py` generatorn. All text, alla kockar och all låtsasdata ligger här. Kör `python3 bygg.py`.
 - `src/site.css` stil enligt designsystemets tokens.
 - `src/site.js` shortlist, filter, formulär, kockens zon och admin.
+- `databas/` SQL för tabeller och åtkomstregler.
 - `src/assets/` logotyper och skissbilder.
 - `site/` den byggda sajten. Det här är det som pushas till GitHub.
 
@@ -21,7 +22,9 @@ Sajten för Gastronomy Agency, byggd efter Daniels designsystem och mockup. Stat
 - Ny push: bygg, kopiera `site/` till en klon av `gh-pages` i scratchpad, pusha.
 - `INDEXERA = False` i bygg.py ger noindex på alla sidor. Sätt True när riktiga texter och bilder finns.
 - `SITE_URL` i bygg.py är gastronomyagency.se. Domänen är inte kontrollerad.
-- Inloggning är demoläge utan lösenord. Data sparas i localStorage, inte i en databas.
+- Databas sedan 26-12-18: Supabase-projektet `atg-v75` (nkfxqteujqatmzwbnxrn), tabeller med prefixet `ga_`, lagring `ga-avtal`. ATG- och Fujifilm-tabellerna i samma projekt är orörda.
+- Inloggning med länk via mejl. Vem som får åtkomst styrs av tabellen `ga_users` (sköts under Användare i admin).
+- `databas/ga-schema-26-12-18.sql` är skriptet som skapade tabeller och regler. Redan kört.
 - Design-canvas i Claude: https://claude.ai/artifact/VEG9U89VzQhLLU5Y7orQSp
 
 ## Rör aldrig
