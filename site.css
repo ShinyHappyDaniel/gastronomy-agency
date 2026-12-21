@@ -92,6 +92,7 @@ main.flush { padding-bottom: var(--section); }
 .card img, .slot { width: 100%; aspect-ratio: 1400 / 1771; object-fit: contain; background: var(--paper); }
 .slot { display: flex; align-items: center; justify-content: center; background: var(--bone); color: var(--stone); }
 .slot.wide { aspect-ratio: 16 / 9; }
+img.slot.wide { object-fit: cover; height: auto; }
 .dark .slot { background: var(--ink-raised); color: var(--mist); }
 .card .title { margin-top: var(--space-16); }
 .card .caption { margin-top: var(--space-4); }
