@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "site"
 SITE_URL = "https://gastronomyagency.se"   # byt när domänen är klar
 INDEXERA = False                            # True när riktiga texter och bilder finns
-V = "26-12-21b"                              # bumpa när css eller js ändras
+V = "26-12-21c"                              # bumpa när css eller js ändras
 
 PATHS = {
     "home": {"sv": "", "en": "en/"},
@@ -197,6 +197,8 @@ OFFER_IMG = {0: "assets/images/offer-ambassadorskap.jpg", 2: "assets/images/offe
 OFFER_ALT = {0: {"sv": "Kock med armarna i kors i ett restaurangkök, kollegor arbetar i bakgrunden", "en": "Chef with arms crossed in a restaurant kitchen, colleagues working in the background"},
              2: {"sv": "Händer lägger blommor med pincett på en rätt med havskräfta", "en": "Hands placing flowers with tweezers on a langoustine dish"}}
 
+BLOCK_ALT = {"sv": "Fotograf plåtar en fiskrätt på en marmorbänk, kocken lägger upp i köket bakom", "en": "Photographer shooting a fish dish on a marble counter, the chef plating in the kitchen behind"}
+
 ORG = {"@type": "Organization", "@id": SITE_URL + "/#org", "name": "Gastronomy Agency", "url": SITE_URL + "/",
        "logo": SITE_URL + "/assets/logos/ga-logo-black.svg", "areaServed": "SE",
        "address": {"@type": "PostalAddress", "addressLocality": "Stockholm", "addressCountry": "SE"},
@@ -372,7 +374,7 @@ def build():
                 + '</div></div></section><main hidden>')
         body = (f'<div class="top"><p class="label">{t["kicker"]}</p><h1 class="display">Gastronomy<br>Agency</h1><p class="ingress">{t["home_ingress"]}</p></div>'
                 + chef_section(lang, root, "hero", "profiler") + chef_section(lang, root, "spec", "specialister")
-                + f'<section class="sec block"><div class="g2" style="align-items:center"><div class="slot wide label">{t["image"]}</div><div class="text"><h2 class="headline-sm">{t["block_h"]}</h2><p class="lead">{t["block_lead"]}</p><p>{t["block_body"]}</p><p><a class="btn sm" href="{root}{P["about"]}">{t["read_more"]}</a></p></div></div></section>'
+                + f'<section class="sec block"><div class="g2" style="align-items:center"><img class="slot wide" src="{root}assets/images/block-mer-an-agentur.jpg" alt="{BLOCK_ALT[lang]}" width="741" height="414" loading="lazy"><div class="text"><h2 class="headline-sm">{t["block_h"]}</h2><p class="lead">{t["block_lead"]}</p><p>{t["block_body"]}</p><p><a class="btn sm" href="{root}{P["about"]}">{t["read_more"]}</a></p></div></div></section>'
                 + newsletter(lang) + dark)
         write(path, layout(lang, path, t["home_title"], t["home_desc"], body, A["home"], [ORG, {"@type": "WebSite", "name": "Gastronomy Agency", "url": SITE_URL + "/", "inLanguage": ["sv", "en"], "publisher": {"@id": ORG["@id"]}}], "flush"))
         urls.append((path, A["home"]))
