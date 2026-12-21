@@ -27,7 +27,7 @@ p { text-wrap: pretty; }
 .display-cta { font-size: clamp(50px, 10.36vw, 151px); line-height: 0.74; }
 .headline { font-size: clamp(50px, 6.16vw, 90px); line-height: 0.74; }
 .headline-sm { font-size: clamp(45px, 4.76vw, 67px); line-height: 0.74; }
-.title { font-size: 31px; line-height: 1.1; }
+.title { font-size: 31px; line-height: 1.1; letter-spacing: 0.01em; } /* Liten grad behöver luftigare spärrning än de stora rubrikerna, annars går versalerna ihop. */
 .ingress { font-size: 40px; line-height: 44px; font-weight: 700; font-style: italic; letter-spacing: -0.02em; max-width: 1200px; text-wrap: balance; }
 .lead { font-size: 20px; line-height: 30px; }
 .body2 { color: var(--graphite); }
