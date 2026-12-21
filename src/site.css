@@ -123,6 +123,7 @@ img.slot.wide { object-fit: cover; height: auto; }
 .darkblock .g3 p { margin-top: var(--space-12); }
 .darkblock .slot { aspect-ratio: 4 / 5; }
 .darkblock img.slot { object-fit: cover; height: auto; }
+.darkblock img.slot.upper { object-position: 50% 38%; }
 .ft { border-top: 1px solid var(--graphite); padding: var(--space-96) 0 var(--space-48); }
 .ft-logo { width: 33.333%; min-width: 220px; }
 .ft .g4 { margin-top: var(--space-64); row-gap: var(--space-12); }

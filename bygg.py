@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "site"
 SITE_URL = "https://gastronomyagency.se"   # byt när domänen är klar
 INDEXERA = False                            # True när riktiga texter och bilder finns
-V = "26-12-21d"                              # bumpa när css eller js ändras
+V = "26-12-21e"                              # bumpa när css eller js ändras
 
 PATHS = {
     "home": {"sv": "", "en": "en/"},
@@ -193,8 +193,9 @@ JS_T = {
 SUPABASE = {"url": "https://nkfxqteujqatmzwbnxrn.supabase.co", "key": "sb_publishable_BWeioTLKbRV83mLM8oy9-w_uUhJr5zX"}
 
 # Bilder till rutorna under "Mer än en agentur" på startsidan, per plats (0 = Ambassadörskap).
-OFFER_IMG = {0: "assets/images/offer-ambassadorskap.jpg", 2: "assets/images/offer-produktsamarbete.jpg"}
-OFFER_ALT = {0: {"sv": "Kock med armarna i kors i ett restaurangkök, kollegor arbetar i bakgrunden", "en": "Chef with arms crossed in a restaurant kitchen, colleagues working in the background"},
+OFFER_IMG = {0: "assets/images/offer-ambassadorskap.jpg", 1: "assets/images/offer-event.jpg", 2: "assets/images/offer-produktsamarbete.jpg"}
+OFFER_ALT = {1: {"sv": "Kock lägger upp i små skålar på en stenbänk under service", "en": "Chef plating into small bowls on a stone counter during service"},
+             0: {"sv": "Kock med armarna i kors i ett restaurangkök, kollegor arbetar i bakgrunden", "en": "Chef with arms crossed in a restaurant kitchen, colleagues working in the background"},
              2: {"sv": "Händer lägger blommor med pincett på en rätt med havskräfta", "en": "Hands placing flowers with tweezers on a langoustine dish"}}
 
 BLOCK_ALT = {"sv": "Fotograf plåtar en kock som lägger upp en rätt med pincett på en marmorbänk", "en": "Photographer shooting a chef plating a dish with tweezers on a marble counter"}
@@ -370,7 +371,7 @@ def build():
         # Start
         path = P["home"]; root = depth_root(path)
         dark = (f'</main><section class="dark darkblock"><div class="wrap"><div class="sec-head"><h2 class="headline">{t["dark_h"]}</h2><p class="label">{t["dark_label"]}</p></div><div class="g3">'
-                + "".join(f'<div>' + (f'<img class="slot" src="{root}{OFFER_IMG[i]}" alt="{OFFER_ALT[i][lang]}" loading="lazy">' if i in OFFER_IMG else f'<div class="slot label">{t["image"]}</div>') + f'<h3 class="title">{h}</h3><p>{b}</p></div>' for i, (h, b) in enumerate(t["offers"]))
+                + "".join(f'<div>' + (f'<img class="slot{" upper" if i == 1 else ""}" src="{root}{OFFER_IMG[i]}" alt="{OFFER_ALT[i][lang]}" loading="lazy">' if i in OFFER_IMG else f'<div class="slot label">{t["image"]}</div>') + f'<h3 class="title">{h}</h3><p>{b}</p></div>' for i, (h, b) in enumerate(t["offers"]))
                 + '</div></div></section><main hidden>')
         body = (f'<div class="top"><p class="label">{t["kicker"]}</p><h1 class="display">Gastronomy<br>Agency</h1><p class="ingress">{t["home_ingress"]}</p></div>'
                 + chef_section(lang, root, "hero", "profiler") + chef_section(lang, root, "spec", "specialister")
