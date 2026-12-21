@@ -158,16 +158,61 @@
   };
   var ok = function (r) { if (r.error) throw r.error; return r.data; };
   function openFile(path) {
+    if (DEMO) return alert('Demoläge: här öppnas avtalets PDF.');
     sb.storage.from('ga-avtal').createSignedUrl(path, 300).then(function (r) { if (r.error) return alert('Filen gick inte att öppna.'); window.open(r.data.signedUrl, '_blank', 'noopener'); });
   }
   doc.addEventListener('click', function (e) { var b = e.target.closest('[data-file]'); if (b) openFile(b.dataset.file); });
   var fileLink = function (c, text) { return c.file_path ? '<button class="link label" data-file="' + esc(c.file_path) + '">' + esc(text) + '</button>' : '<span class="label stone">Ingen fil än</span>'; };
 
+  /* Demoläge: utan inloggning visas admin och kockens zon med påhittade uppgifter. Inget läses från eller sparas i databasen. */
+  var DEMO = false;
+  function demoClient(slug) {
+    var y = new Date().getFullYear() + (new Date().getMonth() > 9 ? 1 : 0), n = 0, at = '2026-12-01T09:00:00Z';
+    var J = function (title, type, c, md, city, guests, status, shop, gear) { return { id: 'd' + (++n), created_at: at, title: title, type: type, chef_slug: 'name-surname-' + c, date: y + '-' + md, city: city, guests: guests, brief: 'Brief från agenturen: upplägg, tider och kontaktperson på plats.', status: status, shop: shop || '', gear: gear || '', notes: '' }; };
+    var T = {
+      ga_jobs: [J('Kundmiddag för [Kund]', 'Event', '02', '02-11', 'Stockholm', '40', 'forfragan'), J('Lansering för [Kund]', 'Event', '02', '03-18', 'Stockholm', '60', 'bokat', 'Piggvar, 6 kg\nSmör, 3 kg\nCitron, 20 st', 'Två induktionshällar\nKonvektionsugn'), J('Receptsamarbete med [Varumärke]', 'Samarbete', '02', '05-06', 'Göteborg', '', 'bokat'), J('Privat middag', 'Privat middag', '01', '04-24', 'Stockholm', '12', 'bokat'), J('Sommarfest för [Kund]', 'Event', '05', '06-12', 'Malmö', '120', 'forfragan'), J('Innehåll för [Varumärke]', 'Innehåll', '07', '09-03', 'Stockholm', '', 'bokat'), J('Julbord för [Kund]', 'Event', '03', '12-04', 'Stockholm', '80', 'forfragan')],
+      ga_contracts: [{ id: 'c1', created_at: at, chef_slug: 'name-surname-02', title: 'Agenturavtal', file_path: 'demo', status: 'Signerat' }, { id: 'c2', created_at: at, chef_slug: 'name-surname-02', title: 'Uppdragsavtal, lansering för [Kund]', file_path: 'demo', status: 'Skickat för signering' }, { id: 'c3', created_at: at, chef_slug: 'name-surname-05', title: 'Agenturavtal', file_path: null, status: 'Utkast' }],
+      ga_requests: [{ id: 'r1', created_at: '2026-12-17T10:00:00Z', name: '[Namn]', company: '[Företag]', email: 'namn@exempel.se', phone: '', period: 'Mars', city: 'Stockholm', message: 'Kundmiddag för 40 personer.', type: 'Event', chefs: ['name-surname-02', 'name-surname-05'], status: 'ny' }, { id: 'r2', created_at: '2026-12-15T10:00:00Z', name: '[Namn]', company: '', email: 'namn@exempel.se', phone: '', period: 'Maj', city: 'Göteborg', message: 'Privat middag, 50-årsdag.', type: 'Privat middag', chefs: [], status: 'ny' }],
+      ga_news: [{ id: 'n1', created_at: '2026-12-16T10:00:00Z', title: '[Rubrik på branschnyhet]', body: '[Text]', author_name: 'Redaktör 1', published: true }, { id: 'n2', created_at: '2026-12-10T10:00:00Z', title: '[Rubrik på utkast]', body: '[Text]', author_name: 'Redaktör 2', published: false }],
+      ga_subscribers: [{ email: 'namn@exempel.se', created_at: at }, { email: 'annan@exempel.se', created_at: at }],
+      ga_users: [{ email: 'admin@exempel.se', role: 'admin', chef_slug: null, name: 'Redaktör 1', created_at: at }, { email: 'kock@exempel.se', role: 'chef', chef_slug: 'name-surname-02', name: '', created_at: at }]
+    };
+    if (slug) ['ga_jobs', 'ga_contracts'].forEach(function (t) { T[t] = T[t].filter(function (r) { return r.chef_slug === slug; }); });
+    var DEF = { ga_jobs: { status: 'forfragan', shop: '', gear: '', notes: '' }, ga_contracts: { status: 'Utkast' } };
+    var res = function (data) { return Promise.resolve({ data: data || null, error: null }); };
+    var find = function (id) { return T.ga_jobs.filter(function (j) { return j.id === id; })[0] || {}; };
+    return {
+      from: function (t) {
+        var op = 'select', val, f = [], ord, b = {
+          select: function () { return b; }, insert: function (v) { op = 'insert'; val = v; return b; }, update: function (v) { op = 'update'; val = v; return b; }, delete: function () { op = 'delete'; return b; },
+          eq: function (k, v) { f.push([k, v]); return b; }, order: function (c, o) { ord = [c, !o || o.ascending !== false]; return b; },
+          then: function (a, z) {
+            var hit = function (r) { return f.every(function (x) { return r[x[0]] === x[1]; }); }, out = null;
+            if (op === 'insert') { var row = { id: 'd' + (++n), created_at: new Date().toISOString() }, d0 = DEF[t] || {}, k; for (k in d0) row[k] = d0[k]; for (k in val) row[k] = val[k]; T[t].push(row); }
+            else if (op === 'update') T[t].filter(hit).forEach(function (r) { for (var k in val) r[k] = val[k]; });
+            else if (op === 'delete') T[t] = T[t].filter(function (r) { return !hit(r); });
+            else { out = T[t].filter(hit); if (ord) out.sort(function (p, q) { return (String(p[ord[0]]) < String(q[ord[0]]) ? -1 : 1) * (ord[1] ? 1 : -1); }); }
+            return res(out).then(a, z);
+          }
+        };
+        return b;
+      },
+      rpc: function (name, a) {
+        var j = find(a.job);
+        if (name === 'ga_answer_job') j.status = a.answer; else { j.shop = a.p_shop; j.gear = a.p_gear; j.notes = a.p_notes; }
+        return res();
+      },
+      storage: { from: function () { return { upload: function () { return res(); }, remove: function () { return res(); }, createSignedUrl: function () { return res(); } }; } },
+      auth: { signOut: function () { return Promise.resolve(); } }
+    };
+  }
+
   /* Kockens zon */
   var zone = $('#zone');
   if (zone) {
     me().then(function (user) {
-      if (!user || user.role !== 'chef' || !chef(user.chef_slug)) { location.href = R + 'logga-in/'; return; }
+      if (!user) { DEMO = true; user = { email: 'Demoläge, inget sparas', role: 'chef', chef_slug: 'name-surname-02', name: '' }; sb = demoClient(user.chef_slug); }
+      if (user.role !== 'chef' || !chef(user.chef_slug)) { location.href = R + 'logga-in/'; return; }
       var c0 = chef(user.chef_slug), jobs = [], docs = [], savedAt = {};
       var load = function () {
         return Promise.all([sb.from('ga_jobs').select('*').order('date').then(ok), sb.from('ga_contracts').select('*').order('created_at').then(ok)])
@@ -218,7 +263,8 @@
   var admin = $('#admin');
   if (admin) {
     me().then(function (user) {
-      if (!user || user.role !== 'admin') { location.href = R + 'logga-in/'; return; }
+      if (!user) { DEMO = true; user = { email: 'admin@exempel.se', role: 'admin', name: 'Demoläge, inget sparas' }; sb = demoClient(); }
+      if (user.role !== 'admin') { location.href = R + 'logga-in/'; return; }
       var year = new Date().getFullYear() + (new Date().getMonth() > 9 ? 1 : 0), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dec'];
       var d = { requests: [], jobs: [], contracts: [], news: [], subscribers: [], users: [] };
       var who = user.name || user.email;
