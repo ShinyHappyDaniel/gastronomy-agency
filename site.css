@@ -121,6 +121,7 @@ main.flush { padding-bottom: var(--section); }
 .darkblock .title { margin-top: var(--space-24); color: var(--paper); }
 .darkblock .g3 p { margin-top: var(--space-12); }
 .darkblock .slot { aspect-ratio: 4 / 5; }
+.darkblock img.slot { object-fit: cover; height: auto; }
 .ft { border-top: 1px solid var(--graphite); padding: var(--space-96) 0 var(--space-48); }
 .ft-logo { width: 33.333%; min-width: 220px; }
 .ft .g4 { margin-top: var(--space-64); row-gap: var(--space-12); }
