@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "site"
 SITE_URL = "https://gastronomyagency.se"   # byt när domänen är klar
 INDEXERA = False                            # True när riktiga texter och bilder finns
-V = "26-12-21h"                              # bumpa när css eller js ändras
+V = "26-12-21i"                              # bumpa när css eller js ändras
 
 PATHS = {
     "home": {"sv": "", "en": "en/"},
@@ -341,6 +341,17 @@ def layout(lang, path, title, desc, body, alt=None, ld=None, main_class="", app=
 '''
 
 
+def home_br(text):
+    # Startsidans ingress i tre rader på breda skärmar: brytning efter första meningen och efter "varumärke,".
+    # Under 1100 px bryter texten själv (.br-d är dold där), annars hamnar enstaka ord på egen rad.
+    br = '<br class="br-d">'
+    for k in ("varumärke, ", "brand, "):
+        if k in text:
+            first, rest = text.replace(k, k + br, 1).split(". ", 1)
+            return first + ". " + br + rest
+    raise ValueError("Hittar inte brytpunkten i ingressen")
+
+
 def home_wrap(html):
     # Startsidan har ett mörkt helbreddsblock mitt i sidan, så marginalerna ligger på två inre block i stället för på <main>.
     a, b = '<main class="wrap flush">', '</main>'
@@ -381,7 +392,7 @@ def build():
             dark = (f'</div><section class="dark darkblock mid"><div class="wrap"><div class="sec-head"><h2 class="headline">{t["dark_h"]}</h2></div><div class="g3">'
                     + "".join(f'<div>' + (f'<img class="slot{" upper" if i == 1 else ""}" src="{root}{OFFER_IMG[i].replace(".jpg", bw + ".jpg")}" alt="{OFFER_ALT[i][lang]}" loading="lazy">' if i in OFFER_IMG else f'<div class="slot label">{t["image"]}</div>') + f'<h3 class="title">{h}</h3><p>{b}</p></div>' for i, (h, b) in enumerate(t["offers"]))
                     + '</div></div></section><div class="wrap">')
-            body = (f'<div class="top"><p class="label">{t["kicker"]}</p><h1 class="display">Gastronomy<br>Agency</h1><p class="ingress">{t["home_ingress"]}</p></div>'
+            body = (f'<div class="top"><p class="label">{t["kicker"]}</p><h1 class="display">Gastronomy<br>Agency</h1><p class="ingress">{home_br(t["home_ingress"])}</p></div>'
                     + chef_section(lang, root, "hero", "profiler") + chef_section(lang, root, "spec", "specialister") + dark
                     + f'<section class="sec block"><div class="g2" style="align-items:center"><img class="slot wide" src="{root}assets/images/block-mer-an-agentur{bw or "-v2"}.jpg" alt="{BLOCK_ALT[lang]}" width="1600" height="894" loading="lazy"><div class="text"><h2 class="headline-sm">{t["block_h"]}</h2><p class="lead">{t["block_lead"]}</p><p>{t["block_body"]}</p><p><a class="btn sm" href="{root}{P["about"]}">{t["read_more"]}</a></p></div></div></section>'
                     + newsletter(lang))

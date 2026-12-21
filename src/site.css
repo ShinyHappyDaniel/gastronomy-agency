@@ -176,6 +176,8 @@ details.add[open] summary { margin-bottom: var(--space-32); }
 .news .title { margin-bottom: var(--space-12); }
 
 /* Mobil */
+@media (max-width: 1099px) { .br-d { display: none; } }
+
 @media (max-width: 800px) {
   :root { --gutter: 16px; --page-margin: 24px; --section: var(--space-64); }
   .display { font-size: clamp(60px, 21.5vw, 84px); }
