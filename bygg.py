@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "site"
 SITE_URL = "https://gastronomyagency.se"   # byt när domänen är klar
 INDEXERA = False                            # True när riktiga texter och bilder finns
-V = "26-12-21e"                              # bumpa när css eller js ändras
+V = "26-12-21f"                              # bumpa när css eller js ändras
 
 PATHS = {
     "home": {"sv": "", "en": "en/"},
@@ -368,17 +368,18 @@ def build():
         P = {k: v[lang] for k, v in PATHS.items()}
         A = {k: v[o] for k, v in PATHS.items()}
 
-        # Start
-        path = P["home"]; root = depth_root(path)
-        dark = (f'</main><section class="dark darkblock"><div class="wrap"><div class="sec-head"><h2 class="headline">{t["dark_h"]}</h2><p class="label">{t["dark_label"]}</p></div><div class="g3">'
-                + "".join(f'<div>' + (f'<img class="slot{" upper" if i == 1 else ""}" src="{root}{OFFER_IMG[i]}" alt="{OFFER_ALT[i][lang]}" loading="lazy">' if i in OFFER_IMG else f'<div class="slot label">{t["image"]}</div>') + f'<h3 class="title">{h}</h3><p>{b}</p></div>' for i, (h, b) in enumerate(t["offers"]))
-                + '</div></div></section><main hidden>')
-        body = (f'<div class="top"><p class="label">{t["kicker"]}</p><h1 class="display">Gastronomy<br>Agency</h1><p class="ingress">{t["home_ingress"]}</p></div>'
-                + chef_section(lang, root, "hero", "profiler") + chef_section(lang, root, "spec", "specialister")
-                + f'<section class="sec block"><div class="g2" style="align-items:center"><img class="slot wide" src="{root}assets/images/block-mer-an-agentur-v2.jpg" alt="{BLOCK_ALT[lang]}" width="1600" height="894" loading="lazy"><div class="text"><h2 class="headline-sm">{t["block_h"]}</h2><p class="lead">{t["block_lead"]}</p><p>{t["block_body"]}</p><p><a class="btn sm" href="{root}{P["about"]}">{t["read_more"]}</a></p></div></div></section>'
-                + newsletter(lang) + dark)
-        write(path, layout(lang, path, t["home_title"], t["home_desc"], body, A["home"], [ORG, {"@type": "WebSite", "name": "Gastronomy Agency", "url": SITE_URL + "/", "inLanguage": ["sv", "en"], "publisher": {"@id": ORG["@id"]}}], "flush"))
-        urls.append((path, A["home"]))
+        # Start, i färg och i en svartvit variant (svartvit/) med samma innehåll men svartvita bilder
+        for bw in ("", "-sv"):
+            path = P["home"] + ("svartvit/" if bw else ""); root = depth_root(path); alt_path = A["home"] + ("svartvit/" if bw else "")
+            dark = (f'</main><section class="dark darkblock"><div class="wrap"><div class="sec-head"><h2 class="headline">{t["dark_h"]}</h2><p class="label">{t["dark_label"]}</p></div><div class="g3">'
+                    + "".join(f'<div>' + (f'<img class="slot{" upper" if i == 1 else ""}" src="{root}{OFFER_IMG[i].replace(".jpg", bw + ".jpg")}" alt="{OFFER_ALT[i][lang]}" loading="lazy">' if i in OFFER_IMG else f'<div class="slot label">{t["image"]}</div>') + f'<h3 class="title">{h}</h3><p>{b}</p></div>' for i, (h, b) in enumerate(t["offers"]))
+                    + '</div></div></section><main hidden>')
+            body = (f'<div class="top"><p class="label">{t["kicker"]}</p><h1 class="display">Gastronomy<br>Agency</h1><p class="ingress">{t["home_ingress"]}</p></div>'
+                    + chef_section(lang, root, "hero", "profiler") + chef_section(lang, root, "spec", "specialister")
+                    + f'<section class="sec block"><div class="g2" style="align-items:center"><img class="slot wide" src="{root}assets/images/block-mer-an-agentur{bw or "-v2"}.jpg" alt="{BLOCK_ALT[lang]}" width="1600" height="894" loading="lazy"><div class="text"><h2 class="headline-sm">{t["block_h"]}</h2><p class="lead">{t["block_lead"]}</p><p>{t["block_body"]}</p><p><a class="btn sm" href="{root}{P["about"]}">{t["read_more"]}</a></p></div></div></section>'
+                    + newsletter(lang) + dark)
+            write(path, layout(lang, path, t["home_title"], t["home_desc"], body, alt_path, [ORG, {"@type": "WebSite", "name": "Gastronomy Agency", "url": SITE_URL + "/", "inLanguage": ["sv", "en"], "publisher": {"@id": ORG["@id"]}}], "flush"))
+            if not bw: urls.append((path, A["home"]))
 
         # Kockar
         path = P["chefs"]; root = depth_root(path)
