@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "site"
 SITE_URL = "https://gastronomyagency.se"   # byt när domänen är klar
 INDEXERA = False                            # True när riktiga texter och bilder finns
-V = "26-12-18c"                              # bumpa när css eller js ändras
+V = "26-12-21"                              # bumpa när css eller js ändras
 
 PATHS = {
     "home": {"sv": "", "en": "en/"},
@@ -448,7 +448,7 @@ def build():
 
     # Inloggade sidor, bara svenska
     body = ('<div class="top"><p class="label stone">Logga in</p><h1 class="display-cta">Logga in</h1><p class="ingress">För kockar och agenturen. Skriv din mejladress, så skickar vi en länk som loggar in\u00a0dig.</p></div>'
-            '<section class="sec block"><div class="g2"><div class="text"><h2 class="headline-sm">Länk via mejl</h2><p class="lead">Inget lösenord behövs. Länken gäller en gång och bara en kort stund.</p></div>'
+            '<section class="sec block"><div class="g2"><div class="text"><h2 class="headline-sm">Länk via mejl</h2><p class="lead">Inget lösenord behövs. Länken gäller en gång och bara en kort stund.</p><p class="label stone" style="margin-top:48px">Demoläge utan inloggning</p><p class="acts" style="margin-top:16px"><a class="btn line sm" href="../admin/">Visa admin</a> <a class="btn line sm" href="../min-zon/">Visa kockens zon</a></p></div>'
             '<div id="login"><form class="form" hidden><label class="field label">E-post<input type="email" name="email" autocomplete="email" required></label>'
             '<div class="form-end"><p class="caption" data-msg>Bara adresser som agenturen har lagt upp får åtkomst.</p><button class="btn">Skicka länk</button></div></form></div></div></section>')
     write("logga-in/", layout("sv", "logga-in/", "Logga in", "Inloggning för kockar och agenturen.", body, app="login"))

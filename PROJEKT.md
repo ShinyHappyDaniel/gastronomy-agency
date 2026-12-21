@@ -23,6 +23,7 @@ Sajten för Gastronomy Agency, byggd efter Daniels designsystem och mockup. Stat
 - `INDEXERA = False` i bygg.py ger noindex på alla sidor. Sätt True när riktiga texter och bilder finns.
 - `SITE_URL` i bygg.py är gastronomyagency.se. Domänen är inte kontrollerad.
 - Databas sedan 26-12-18: Supabase-projektet `atg-v75` (nkfxqteujqatmzwbnxrn), tabeller med prefixet `ga_`, lagring `ga-avtal`. ATG- och Fujifilm-tabellerna i samma projekt är orörda.
+- Demoläge sedan 26-12-21: utan inloggning visar admin och kockens zon påhittade uppgifter, inget läses från eller sparas i databasen. Tas bort före lansering (`demoClient` i `src/site.js`, knapparna på logga in-sidan i `bygg.py`).
 - Inloggning med länk via mejl. Vem som får åtkomst styrs av tabellen `ga_users` (sköts under Användare i admin).
 - `databas/ga-schema-26-12-18.sql` är skriptet som skapade tabeller och regler. Redan kört.
 - Design-canvas i Claude: https://claude.ai/artifact/VEG9U89VzQhLLU5Y7orQSp
