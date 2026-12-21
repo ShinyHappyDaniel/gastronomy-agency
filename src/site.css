@@ -121,6 +121,7 @@ img.slot.wide { object-fit: cover; height: auto; }
 .darkblock .sec-head { margin-bottom: var(--space-64); }
 .darkblock .title { margin-top: var(--space-24); color: var(--paper); }
 .darkblock .g3 p { margin-top: var(--space-12); }
+.darkblock.mid { margin-top: var(--section); }
 .darkblock .slot { aspect-ratio: 4 / 5; }
 .darkblock img.slot { object-fit: cover; height: auto; }
 .darkblock img.slot.upper { object-position: 50% 38%; }
